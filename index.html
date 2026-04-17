@@ -1,0 +1,1306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>MLB THE SHOW 27 — Brief</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+:root{
+  --bg:#F5F3EF;
+  --white:#FFFFFF;
+  --black:#111111;
+  --red:#E31837;
+  --muted:#999490;
+  --border:#E4E0DA;
+  --card:#FFFFFF;
+}
+html{font-size:14px;}
+body{
+  background:var(--bg);
+  color:var(--black);
+  font-family:'Inter',system-ui,sans-serif;
+  min-height:100vh;
+}
+::selection{background:var(--red);color:#fff;}
+::-webkit-scrollbar{width:3px;height:3px;}
+::-webkit-scrollbar-track{background:transparent;}
+::-webkit-scrollbar-thumb{background:var(--border);}
+
+/* ── TOP BAR ── */
+.topbar{
+  position:sticky;top:0;z-index:100;
+  background:var(--bg);
+  border-bottom:1px solid var(--border);
+  display:flex;align-items:center;
+  padding:0 28px;height:52px;gap:20px;
+}
+.topbar-brand{
+  font-size:12px;font-weight:800;letter-spacing:.5px;
+  color:var(--black);flex-shrink:0;
+  display:flex;align-items:center;gap:8px;
+}
+.brand-dot{
+  width:8px;height:8px;border-radius:50%;
+  background:var(--red);flex-shrink:0;
+}
+.brief-tabs{
+  display:flex;gap:2px;overflow-x:auto;flex:1;
+  scrollbar-width:none;-ms-overflow-style:none;
+}
+.brief-tabs::-webkit-scrollbar{display:none;}
+.brief-tab{
+  padding:5px 14px;border-radius:20px;
+  font-size:11px;font-weight:600;
+  color:var(--muted);cursor:pointer;
+  white-space:nowrap;border:none;
+  background:transparent;transition:all .15s;
+  flex-shrink:0;
+}
+.brief-tab:hover{color:var(--black);}
+.brief-tab.active{
+  background:var(--black);color:#fff;
+}
+.topbar-actions{
+  margin-left:auto;display:flex;gap:8px;align-items:center;flex-shrink:0;
+}
+.ask-btn{
+  display:flex;align-items:center;gap:6px;
+  padding:6px 14px;border-radius:20px;
+  border:1px solid var(--border);
+  background:var(--white);
+  font-size:11px;font-weight:700;
+  color:var(--black);cursor:pointer;transition:all .15s;
+}
+.ask-btn:hover{border-color:var(--black);}
+.ask-dot{width:6px;height:6px;border-radius:50%;background:var(--red);}
+.avatar-sm{
+  width:28px;height:28px;border-radius:50%;
+  background:var(--black);color:#fff;
+  display:flex;align-items:center;justify-content:center;
+  font-size:9px;font-weight:800;cursor:pointer;
+}
+
+/* ── MASTHEAD ── */
+.masthead{
+  padding:32px 28px 24px;
+  border-bottom:1px solid var(--border);
+}
+.masthead-eyebrow{
+  display:flex;align-items:center;gap:16px;
+  margin-bottom:12px;
+}
+.live-chip{
+  display:flex;align-items:center;gap:5px;
+  font-size:10px;font-weight:800;letter-spacing:.5px;
+  color:var(--red);text-transform:uppercase;
+}
+.live-dot{
+  width:5px;height:5px;border-radius:50%;
+  background:var(--red);animation:blink 1.4s infinite;
+}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
+.masthead-date{font-size:11px;color:var(--muted);font-weight:500;}
+
+.masthead-title{
+  font-size:clamp(36px,5vw,60px);
+  font-weight:900;letter-spacing:-2px;
+  line-height:1;color:var(--black);
+  margin-bottom:20px;
+}
+.masthead-title span{color:var(--red);}
+
+.content-filters{
+  display:flex;align-items:center;gap:6px;flex-wrap:wrap;
+}
+.cf-btn{
+  padding:5px 14px;border-radius:20px;
+  font-size:11px;font-weight:600;
+  border:1px solid var(--border);
+  background:transparent;color:var(--muted);
+  cursor:pointer;transition:all .15s;
+  white-space:nowrap;
+}
+.cf-btn:hover{border-color:var(--black);color:var(--black);}
+.cf-btn.on{background:var(--black);color:#fff;border-color:var(--black);}
+.cf-count{
+  display:inline-block;margin-left:5px;
+  font-size:9px;opacity:.7;
+}
+
+/* ── STATS STRIP ── */
+.stats-strip{
+  display:flex;gap:0;
+  border-top:1px solid var(--border);
+  border-bottom:1px solid var(--border);
+}
+.stat-item{
+  flex:1;padding:12px 20px;
+  border-right:1px solid var(--border);
+  cursor:default;
+}
+.stat-item:last-child{border-right:none;}
+.stat-num{
+  font-size:22px;font-weight:900;letter-spacing:-1px;
+  color:var(--black);line-height:1;
+}
+.stat-num.red{color:var(--red);}
+.stat-label{
+  font-size:9px;font-weight:700;letter-spacing:.8px;
+  color:var(--muted);text-transform:uppercase;margin-top:3px;
+}
+
+/* ── MAIN LAYOUT ── */
+.page-body{
+  display:grid;
+  grid-template-columns:1fr 300px;
+  min-height:calc(100vh - 52px);
+}
+
+/* ── EDITORIAL GRID ── */
+.editorial{
+  padding:0;
+  border-right:1px solid var(--border);
+  overflow-y:auto;
+}
+
+/* HERO CARD */
+.hero-card{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  border-bottom:1px solid var(--border);
+  cursor:pointer;
+  transition:opacity .2s;
+}
+.hero-card:hover .hc-img-wrap{opacity:.9;}
+
+.hc-img-wrap{
+  height:360px;overflow:hidden;position:relative;
+  border-right:1px solid var(--border);
+}
+.img-stadium-action{
+  /* Deep blue sky → rich green field — batting action */
+  background:
+    radial-gradient(ellipse 120% 50% at 50% 0%, #6BB8E0 0%, #3A90CC 25%, #1E60A0 45%, transparent 65%),
+    radial-gradient(ellipse 100% 60% at 30% 100%, #2A7A1A 0%, #1E5A12 40%, #0E3208 80%, transparent 100%),
+    radial-gradient(ellipse 80% 40% at 70% 85%, #C8A870 0%, #A07840 40%, #6A4E20 100%),
+    linear-gradient(180deg, #1A4A80 40%, #1A5A18 60%, #0A3208 100%);
+  width:100%;height:100%;
+  position:relative;
+}
+.img-stadium-action::after{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(135deg, rgba(255,255,255,.06) 0%, transparent 50%);
+}
+/* White pinstripe figure suggestion */
+.img-stadium-action::before{
+  content:'';position:absolute;
+  bottom:0;left:50%;transform:translateX(-50%);
+  width:12%;height:80%;
+  background:repeating-linear-gradient(90deg, rgba(255,255,255,.12) 0px, rgba(255,255,255,.12) 1px, transparent 1px, transparent 6px);
+  border-radius:4px 4px 0 0;
+  box-shadow:0 0 40px rgba(255,255,255,.08);
+}
+
+.img-stamp{
+  position:absolute;bottom:16px;left:16px;
+  background:rgba(255,255,255,.12);backdrop-filter:blur(8px);
+  border:1px solid rgba(255,255,255,.15);
+  padding:4px 10px;border-radius:3px;
+  font-size:9px;font-weight:700;color:#fff;letter-spacing:.5px;
+  text-transform:uppercase;
+}
+
+.hc-body{
+  padding:32px 28px;
+  display:flex;flex-direction:column;justify-content:space-between;
+}
+.hc-tag{
+  font-size:10px;font-weight:800;letter-spacing:1px;
+  color:var(--red);text-transform:uppercase;margin-bottom:10px;
+}
+.hc-title{
+  font-size:22px;font-weight:800;
+  line-height:1.2;letter-spacing:-.5px;
+  color:var(--black);margin-bottom:10px;
+}
+.hc-meta{
+  font-size:11px;color:var(--muted);
+  line-height:1.5;margin-bottom:auto;
+}
+.hc-footer{
+  display:flex;align-items:center;justify-content:space-between;
+  margin-top:24px;padding-top:16px;
+  border-top:1px solid var(--border);
+}
+.hc-source{font-size:10px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;}
+.hc-cta{
+  font-size:11px;font-weight:700;color:var(--black);
+  display:flex;align-items:center;gap:4px;
+  text-decoration:none;cursor:pointer;
+  padding:6px 12px;border:1px solid var(--border);
+  border-radius:4px;transition:all .15s;
+  background:transparent;
+}
+.hc-cta:hover{background:var(--black);color:#fff;border-color:var(--black);}
+
+/* SECTION LABEL */
+.section-label{
+  padding:16px 28px 12px;
+  display:flex;align-items:center;justify-content:space-between;
+  border-bottom:1px solid var(--border);
+}
+.sl-text{
+  font-size:10px;font-weight:800;letter-spacing:1.2px;
+  color:var(--muted);text-transform:uppercase;
+}
+.sl-count{
+  font-size:10px;font-weight:700;color:var(--muted);
+}
+
+/* CARD GRID */
+.card-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  border-bottom:1px solid var(--border);
+}
+.card-grid-2{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  border-bottom:1px solid var(--border);
+}
+
+/* EDITORIAL CARD */
+.e-card{
+  border-right:1px solid var(--border);
+  cursor:pointer;position:relative;
+  transition:background .15s;
+}
+.e-card:last-child{border-right:none;}
+.e-card:hover{background:var(--white);}
+.e-card:hover .ec-img{opacity:.85;}
+
+.ec-num{
+  padding:14px 16px 0;
+  font-size:11px;font-weight:800;color:var(--border);
+  letter-spacing:.5px;
+}
+.ec-img{
+  width:100%;
+  transition:opacity .2s;
+  position:relative;overflow:hidden;
+}
+.ec-img-inner{
+  width:100%;
+  position:relative;
+}
+/* Aspect ratio variants */
+.ratio-4-3{padding-top:75%;}
+.ratio-16-9{padding-top:56.25%;}
+.ratio-1-1{padding-top:100%;}
+.ratio-3-4{padding-top:133%;}
+.ratio-5-4{padding-top:80%;}
+.ratio-7-5{padding-top:71%;}
+
+.ec-img-fill{
+  position:absolute;inset:0;
+  width:100%;height:100%;
+}
+
+/* Baseball image treatments */
+.img-sky-blue{
+  background:
+    radial-gradient(ellipse 100% 60% at 50% 5%, #87CEEB 0%, #45A8D8 30%, #1E78C0 55%, #0E4888 75%, transparent 100%),
+    linear-gradient(180deg, #0E3868 45%, #2A6E1A 60%, #1A4E10 80%, #0A3008 100%);
+}
+.img-night-game{
+  background:
+    radial-gradient(ellipse 150% 40% at 50% 50%, rgba(255,220,100,.12) 0%, transparent 60%),
+    radial-gradient(ellipse 80% 30% at 20% 60%, rgba(255,200,80,.08) 0%, transparent 50%),
+    radial-gradient(ellipse 80% 30% at 80% 60%, rgba(255,200,80,.08) 0%, transparent 50%),
+    linear-gradient(180deg, #0A0E1A 0%, #151C30 30%, #1A2840 50%, #2A6020 65%, #1A4010 80%, #0A2808 100%);
+}
+.img-padres-gold{
+  background:
+    radial-gradient(ellipse 120% 50% at 50% 0%, #78B8D8 0%, #3898C8 25%, #1A70A8 50%, transparent 70%),
+    radial-gradient(ellipse 60% 40% at 80% 80%, #C09040 0%, #806020 50%, #502E08 100%),
+    linear-gradient(180deg, #1A5080 45%, #3A6018 60%, #284010 80%, #0A2808 100%);
+}
+.img-mets-blue{
+  background:
+    radial-gradient(ellipse 100% 55% at 50% 0%, #60A8D0 0%, #2878B0 30%, #0A4888 55%, transparent 75%),
+    radial-gradient(ellipse 70% 40% at 70% 95%, #1E3888 0%, #102860 50%, transparent 100%),
+    linear-gradient(180deg, #0A2860 45%, #2A6018 62%, #183A0A 82%, #081C04 100%);
+}
+.img-phillies{
+  background:
+    radial-gradient(ellipse 100% 55% at 50% 0%, #7AC0E0 0%, #3A98D0 28%, #1A6898 50%, transparent 72%),
+    radial-gradient(ellipse 60% 50% at 50% 95%, #B03028 0%, #781818 50%, #400808 100%),
+    linear-gradient(180deg, #1A5890 45%, #2A5818 62%, #183810 82%, #081A04 100%);
+}
+.img-cover-box{
+  background:
+    radial-gradient(ellipse 120% 80% at 50% 50%, #1E3898 0%, #0A1E60 40%, #060E38 70%, #020814 100%);
+}
+.img-swing{
+  background:
+    radial-gradient(ellipse 100% 50% at 45% 0%, #90CCE8 0%, #4A9ED8 25%, #1E70C0 48%, transparent 68%),
+    radial-gradient(ellipse 50% 60% at 30% 90%, #2A7020 0%, #184812 50%, #0A2808 100%),
+    radial-gradient(ellipse 40% 40% at 75% 80%, #D0AA70 0%, #987040 50%, #604018 100%),
+    linear-gradient(175deg, #1A4888 40%, #246018 62%, #0A2808 100%);
+}
+
+/* Stadium crowd suggestion overlay */
+.ec-img-fill::after{
+  content:'';position:absolute;inset:0;
+  background:repeating-linear-gradient(
+    180deg,
+    rgba(255,255,255,0) 0px, rgba(255,255,255,0) 3px,
+    rgba(255,255,255,.015) 3px, rgba(255,255,255,.015) 4px
+  );
+}
+
+.ec-type{
+  position:absolute;top:8px;left:8px;
+  font-size:9px;font-weight:800;letter-spacing:.5px;
+  text-transform:uppercase;padding:3px 8px;border-radius:2px;
+}
+.et-video{background:var(--red);color:#fff;}
+.et-doc{background:rgba(0,0,0,.6);color:#fff;}
+.et-link{background:rgba(255,255,255,.85);color:var(--black);}
+.et-data{background:rgba(0,0,0,.6);color:#fff;}
+.et-strategy{background:var(--red);color:#fff;}
+
+.ec-body{padding:12px 16px 16px;}
+.ec-tag{
+  font-size:9px;font-weight:700;letter-spacing:.8px;
+  text-transform:uppercase;color:var(--muted);margin-bottom:5px;
+  display:flex;align-items:center;gap:6px;
+}
+.ec-tag-sep{color:var(--border);}
+.ec-title{
+  font-size:13px;font-weight:700;
+  color:var(--black);line-height:1.35;
+  letter-spacing:-.2px;
+}
+.ec-hover-meta{
+  display:none;
+  margin-top:8px;padding-top:8px;
+  border-top:1px solid var(--border);
+  font-size:10px;color:var(--muted);
+  display:flex;align-items:center;justify-content:space-between;
+}
+.ec-time{font-size:10px;color:var(--muted);}
+.ec-open{
+  font-size:10px;font-weight:700;color:var(--black);
+  opacity:0;transition:opacity .15s;
+}
+.e-card:hover .ec-open{opacity:1;}
+
+/* ── RIGHT COLUMN: LATEST FEED ── */
+.latest-col{
+  overflow-y:auto;
+  position:sticky;top:52px;
+  height:calc(100vh - 52px);
+  display:flex;flex-direction:column;
+}
+.latest-header{
+  padding:20px 24px 14px;
+  border-bottom:1px solid var(--border);
+  display:flex;align-items:center;justify-content:space-between;
+}
+.latest-title{
+  font-size:12px;font-weight:800;letter-spacing:.5px;
+  color:var(--black);text-transform:uppercase;
+}
+.latest-see-all{
+  font-size:10px;font-weight:700;color:var(--muted);
+  cursor:pointer;border:none;background:transparent;
+  transition:color .15s;
+}
+.latest-see-all:hover{color:var(--black);}
+
+.feed-list{flex:1;overflow-y:auto;}
+
+.feed-item{
+  padding:14px 24px;
+  border-bottom:1px solid var(--border);
+  cursor:pointer;transition:background .15s;
+  display:grid;grid-template-columns:1fr auto;
+  gap:10px;align-items:start;
+}
+.feed-item:hover{background:var(--white);}
+.feed-item-left{}
+.feed-time{
+  font-size:9px;font-weight:700;letter-spacing:.5px;
+  color:var(--red);text-transform:uppercase;margin-bottom:4px;
+}
+.feed-tag{
+  font-size:9px;font-weight:700;letter-spacing:.5px;
+  color:var(--muted);text-transform:uppercase;margin-bottom:4px;
+}
+.feed-headline{
+  font-size:12px;font-weight:700;
+  color:var(--black);line-height:1.35;
+  letter-spacing:-.1px;
+}
+.feed-sub{
+  font-size:10px;color:var(--muted);
+  margin-top:4px;line-height:1.4;
+}
+.feed-thumb{
+  width:52px;height:40px;border-radius:3px;
+  flex-shrink:0;overflow:hidden;position:relative;
+}
+.feed-thumb-inner{width:100%;height:100%;}
+
+/* Toc section */
+.toc-section{
+  border-top:1px solid var(--border);
+  padding:16px 24px;
+}
+.toc-title{
+  font-size:9px;font-weight:800;letter-spacing:1px;
+  color:var(--muted);text-transform:uppercase;margin-bottom:10px;
+}
+.toc-items{display:flex;flex-direction:column;gap:4px;}
+.toc-item{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:5px 0;cursor:pointer;
+  border-bottom:1px solid var(--border);
+  transition:all .12s;
+}
+.toc-item:last-child{border-bottom:none;}
+.toc-item:hover .toc-item-name{color:var(--black);}
+.toc-item-name{
+  font-size:11px;font-weight:600;color:var(--muted);transition:color .12s;
+  display:flex;align-items:center;gap:7px;
+}
+.toc-item-dot{
+  width:4px;height:4px;border-radius:50%;
+}
+.toc-item-count{
+  font-size:10px;font-weight:700;color:var(--muted);
+}
+
+/* Coverage section */
+.coverage-section{
+  padding:16px 24px;
+  border-top:1px solid var(--border);
+}
+.cov-label{
+  font-size:9px;font-weight:800;letter-spacing:1px;
+  color:var(--muted);text-transform:uppercase;margin-bottom:10px;
+}
+.cov-bar{
+  height:3px;background:var(--border);border-radius:2px;
+  overflow:hidden;margin-bottom:6px;
+}
+.cov-fill{height:100%;background:var(--black);border-radius:2px;}
+.cov-meta{
+  font-size:10px;color:var(--muted);
+  display:flex;justify-content:space-between;
+}
+.cov-pct{font-weight:800;color:var(--black);}
+.cov-pending{
+  margin-top:10px;
+  font-size:10px;color:var(--muted);
+  display:flex;align-items:center;gap:6px;
+}
+.cov-warn{
+  width:4px;height:4px;border-radius:50%;background:var(--red);flex-shrink:0;
+}
+
+/* ── AGENT DRAWER ── */
+.agent-drawer{
+  position:fixed;top:0;right:0;bottom:0;
+  width:380px;
+  background:var(--white);
+  border-left:1px solid var(--border);
+  transform:translateX(100%);
+  transition:transform .25s cubic-bezier(.4,0,.2,1);
+  z-index:200;
+  display:flex;flex-direction:column;
+  box-shadow:-8px 0 40px rgba(0,0,0,.08);
+}
+.agent-drawer.open{transform:translateX(0);}
+.drawer-header{
+  padding:20px 24px 16px;
+  border-bottom:1px solid var(--border);
+  display:flex;align-items:center;justify-content:space-between;
+  flex-shrink:0;
+}
+.drawer-title{font-size:13px;font-weight:800;color:var(--black);}
+.drawer-tabs{
+  display:flex;gap:6px;
+  padding:0 24px 14px;
+  border-bottom:1px solid var(--border);
+  flex-shrink:0;
+}
+.drawer-tab{
+  padding:5px 12px;border-radius:20px;
+  font-size:11px;font-weight:600;
+  color:var(--muted);cursor:pointer;
+  border:1px solid transparent;
+  background:transparent;transition:all .15s;
+}
+.drawer-tab.active{
+  background:var(--black);color:#fff;
+  border-color:var(--black);
+}
+.drawer-tab:hover:not(.active){border-color:var(--border);}
+.drawer-close{
+  width:28px;height:28px;border-radius:50%;
+  border:1px solid var(--border);background:transparent;
+  cursor:pointer;font-size:14px;color:var(--muted);
+  display:flex;align-items:center;justify-content:center;
+  transition:all .15s;
+}
+.drawer-close:hover{background:var(--black);color:#fff;border-color:var(--black);}
+
+/* CHAT */
+.chat-body{flex:1;overflow-y:auto;padding:16px;}
+.chat-msgs{display:flex;flex-direction:column;gap:12px;}
+.cmsg{display:flex;gap:8px;}
+.cmsg.user{flex-direction:row-reverse;}
+.cmsg-av{
+  width:24px;height:24px;border-radius:50%;
+  flex-shrink:0;font-size:9px;font-weight:800;
+  display:flex;align-items:center;justify-content:center;
+  margin-top:2px;
+}
+.cmsg-av.ag{background:var(--black);color:#fff;}
+.cmsg-av.us{background:var(--border);color:var(--black);}
+.cmsg-bubble{
+  max-width:82%;padding:10px 12px;
+  font-size:12px;line-height:1.5;border-radius:12px;
+}
+.cmsg.ag .cmsg-bubble{
+  background:var(--bg);border:1px solid var(--border);
+  border-radius:3px 12px 12px 12px;color:var(--black);
+}
+.cmsg.user .cmsg-bubble{
+  background:var(--black);color:#fff;
+  border-radius:12px 3px 12px 12px;
+}
+.ref-pill{
+  margin-top:8px;padding:7px 10px;
+  background:var(--white);border:1px solid var(--border);
+  border-radius:6px;font-size:10px;color:var(--muted);
+  display:flex;gap:6px;align-items:flex-start;
+}
+.ref-arrow{color:var(--black);font-weight:700;flex-shrink:0;}
+.ref-text strong{color:var(--black);}
+
+.chips-row{
+  padding:10px 16px;
+  display:flex;flex-wrap:wrap;gap:5px;
+  border-top:1px solid var(--border);
+  flex-shrink:0;
+}
+.chip{
+  padding:5px 10px;border-radius:20px;
+  border:1px solid var(--border);background:transparent;
+  font-size:10px;font-weight:600;color:var(--muted);
+  cursor:pointer;transition:all .15s;white-space:nowrap;
+}
+.chip:hover{border-color:var(--black);color:var(--black);}
+
+.chat-input-row{
+  padding:12px 16px;border-top:1px solid var(--border);
+  display:flex;gap:8px;align-items:flex-end;flex-shrink:0;
+}
+.chat-ta{
+  flex:1;background:var(--bg);
+  border:1px solid var(--border);border-radius:8px;
+  padding:8px 12px;font-size:12px;font-family:inherit;
+  color:var(--black);resize:none;outline:none;
+  transition:border-color .15s;min-height:36px;max-height:90px;
+}
+.chat-ta::placeholder{color:var(--muted);}
+.chat-ta:focus{border-color:var(--black);}
+.chat-send{
+  width:32px;height:32px;border-radius:8px;
+  background:var(--black);border:none;color:#fff;
+  font-size:14px;cursor:pointer;flex-shrink:0;
+  transition:opacity .15s;
+}
+.chat-send:hover{opacity:.75;}
+
+/* TERRITORY TAB */
+.territory-body{
+  flex:1;overflow-y:auto;padding:16px;
+}
+.t-section-title{
+  font-size:12px;font-weight:800;
+  color:var(--black);margin-bottom:4px;
+}
+.t-section-sub{
+  font-size:11px;color:var(--muted);
+  line-height:1.5;margin-bottom:14px;
+}
+.t-input-box{
+  background:var(--bg);border:1px solid var(--border);
+  border-radius:8px;padding:12px;margin-bottom:10px;
+}
+.t-input-lbl{
+  font-size:9px;font-weight:800;letter-spacing:.8px;
+  text-transform:uppercase;color:var(--muted);margin-bottom:6px;
+}
+.t-ta{
+  width:100%;background:transparent;border:none;
+  color:var(--black);font-size:12px;resize:none;
+  font-family:inherit;outline:none;min-height:60px;line-height:1.5;
+}
+.t-ta::placeholder{color:var(--muted);}
+.t-btn{
+  width:100%;padding:10px;border-radius:6px;
+  border:none;background:var(--black);color:#fff;
+  font-size:12px;font-weight:700;cursor:pointer;
+  transition:opacity .15s;margin-bottom:18px;
+}
+.t-btn:hover{opacity:.8;}
+
+.v-card{
+  background:var(--bg);border:1px solid var(--border);
+  border-radius:8px;padding:12px;margin-bottom:8px;
+}
+.v-card-title{
+  font-size:11px;font-weight:700;color:var(--black);
+  margin-bottom:8px;display:flex;align-items:center;gap:6px;
+}
+.v-dot{width:6px;height:6px;border-radius:50%;flex-shrink:0;}
+.vd-grn{background:#22C55E;}
+.vd-ylw{background:#F5C518;}
+.vd-red{background:var(--red);}
+.meter-row{display:flex;align-items:center;gap:8px;margin-bottom:5px;}
+.meter-lbl{font-size:10px;color:var(--muted);width:85px;flex-shrink:0;}
+.meter-tr{flex:1;height:3px;background:var(--border);border-radius:2px;overflow:hidden;}
+.meter-f{height:100%;border-radius:2px;}
+.mf-grn{background:#22C55E;}
+.mf-blk{background:var(--black);}
+.mf-ylw{background:#F5C518;}
+.meter-val{font-size:10px;font-weight:700;color:var(--black);width:26px;text-align:right;}
+.v-tags{margin-top:8px;display:flex;flex-wrap:wrap;gap:4px;}
+.v-tag{
+  font-size:9px;font-weight:700;padding:3px 7px;border-radius:3px;
+}
+.vt-pos{background:rgba(34,197,94,.1);color:#15803D;border:1px solid rgba(34,197,94,.2);}
+.vt-neg{background:rgba(227,24,55,.08);color:var(--red);border:1px solid rgba(227,24,55,.15);}
+.vt-neu{background:rgba(0,0,0,.05);color:var(--muted);border:1px solid var(--border);}
+
+/* ── FLOATING AGENT BUTTON ── */
+.float-btn{
+  position:fixed;bottom:28px;right:28px;z-index:150;
+  width:48px;height:48px;border-radius:50%;
+  background:var(--black);color:#fff;
+  border:none;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+  font-size:18px;
+  box-shadow:0 4px 20px rgba(0,0,0,.2);
+  transition:all .2s;
+}
+.float-btn:hover{transform:scale(1.08);box-shadow:0 8px 30px rgba(0,0,0,.3);}
+.float-btn.open{background:var(--red);}
+
+/* ── OVERLAY ── */
+.overlay{
+  display:none;position:fixed;inset:0;z-index:190;
+  background:rgba(0,0,0,.15);backdrop-filter:blur(2px);
+}
+.overlay.active{display:block;}
+</style>
+</head>
+<body>
+
+<!-- ── TOP BAR ── -->
+<header class="topbar">
+  <div class="topbar-brand">
+    <div class="brand-dot"></div>
+    MLB THE SHOW 27
+  </div>
+  <div class="brief-tabs">
+    <button class="brief-tab active">Main Brief</button>
+    <button class="brief-tab">Strategy Foundation</button>
+    <button class="brief-tab">Sentiment Report</button>
+    <button class="brief-tab">Competitive Landscape</button>
+    <button class="brief-tab">TS26 Recap</button>
+  </div>
+  <div class="topbar-actions">
+    <button class="ask-btn" onclick="openDrawer()">
+      <div class="ask-dot"></div>
+      Ask Agent
+    </button>
+    <div class="avatar-sm">EB</div>
+  </div>
+</header>
+
+<!-- ── MASTHEAD ── -->
+<div class="masthead">
+  <div class="masthead-eyebrow">
+    <div class="live-chip"><div class="live-dot"></div>Live Brief</div>
+    <div class="masthead-date">Creative Intake — Updated Apr 17, 2026</div>
+  </div>
+  <div class="masthead-title">Welcome To<br/><span>MLB THE SHOW 27!</span></div>
+  <div class="content-filters">
+    <button class="cf-btn on" onclick="filterContent(this)">All<span class="cf-count">23</span></button>
+    <button class="cf-btn" onclick="filterContent(this)">Strategy<span class="cf-count">4</span></button>
+    <button class="cf-btn" onclick="filterContent(this)">Video<span class="cf-count">6</span></button>
+    <button class="cf-btn" onclick="filterContent(this)">Data<span class="cf-count">5</span></button>
+    <button class="cf-btn" onclick="filterContent(this)">Links<span class="cf-count">8</span></button>
+  </div>
+</div>
+
+<!-- ── STATS STRIP ── -->
+<div class="stats-strip">
+  <div class="stat-item">
+    <div class="stat-num">14</div>
+    <div class="stat-label">Docs</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num">6</div>
+    <div class="stat-label">Videos</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num">23</div>
+    <div class="stat-label">Links</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num red">87%</div>
+    <div class="stat-label">Coverage</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num">3</div>
+    <div class="stat-label">Territories</div>
+  </div>
+</div>
+
+<!-- ── PAGE BODY ── -->
+<div class="page-body">
+
+  <!-- EDITORIAL CONTENT -->
+  <div class="editorial">
+
+    <!-- HERO CARD -->
+    <div class="hero-card" onclick="openDrawer()">
+      <div class="hc-img-wrap">
+        <div class="img-stadium-action" style="width:100%;height:100%;"></div>
+        <div class="img-stamp">Strategy Doc</div>
+      </div>
+      <div class="hc-body">
+        <div>
+          <div class="hc-tag">Creative Brief — Primary Source</div>
+          <div class="hc-title">TS27 Brand Platform & Strategic Foundation</div>
+          <div class="hc-meta">Strategy Team · Sony Interactive · 24 pages<br/>The platform idea this year: <em>Show Your Game.</em> Fan co-creation and authenticity over simulation spectacle. Key tension: real baseball vs. fantasy modes.</div>
+        </div>
+        <div class="hc-footer">
+          <div class="hc-source">Received 3 days ago</div>
+          <button class="hc-cta">Open Brief →</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- SECTION: VIDEOS & RESEARCH -->
+    <div class="section-label">
+      <div class="sl-text">Videos &amp; Research</div>
+      <div class="sl-count">9 items</div>
+    </div>
+
+    <div class="card-grid">
+
+      <div class="e-card">
+        <div class="ec-num">01</div>
+        <div class="ec-img">
+          <div class="ec-img-inner ratio-16-9">
+            <div class="ec-img-fill img-sky-blue"></div>
+            <div class="ec-type et-video">Video</div>
+          </div>
+        </div>
+        <div class="ec-body">
+          <div class="ec-tag">Internal<span class="ec-tag-sep">//</span>Kickoff</div>
+          <div class="ec-title">TS27 Brand Kickoff — Exec Presentation</div>
+          <div class="ec-hover-meta">
+            <div class="ec-time">2 days ago · 32 min</div>
+            <div class="ec-open">Open →</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="e-card">
+        <div class="ec-num">02</div>
+        <div class="ec-img">
+          <div class="ec-img-inner ratio-16-9">
+            <div class="ec-img-fill img-mets-blue"></div>
+            <div class="ec-type et-video">Video</div>
+          </div>
+        </div>
+        <div class="ec-body">
+          <div class="ec-tag">YouTube<span class="ec-tag-sep">//</span>Community</div>
+          <div class="ec-title">TS26 Franchise Mode Community Reactions</div>
+          <div class="ec-hover-meta">
+            <div class="ec-time">5 days ago · 18 min</div>
+            <div class="ec-open">Open →</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="e-card">
+        <div class="ec-num">03</div>
+        <div class="ec-img">
+          <div class="ec-img-inner ratio-16-9">
+            <div class="ec-img-fill img-night-game"></div>
+            <div class="ec-type et-video">Video</div>
+          </div>
+        </div>
+        <div class="ec-body">
+          <div class="ec-tag">YouTube<span class="ec-tag-sep">//</span>Gameplay</div>
+          <div class="ec-title">Road to the Show Deep Dive — TS26</div>
+          <div class="ec-hover-meta">
+            <div class="ec-time">1 week ago · 24 min</div>
+            <div class="ec-open">Open →</div>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /card-grid -->
+
+    <!-- SECTION: DATA & STRATEGY -->
+    <div class="section-label">
+      <div class="sl-text">Data &amp; Strategy</div>
+      <div class="sl-count">7 items</div>
+    </div>
+
+    <div class="card-grid-2">
+
+      <div class="e-card">
+        <div class="ec-num">04</div>
+        <div class="ec-img">
+          <div class="ec-img-inner ratio-5-4">
+            <div class="ec-img-fill img-phillies"></div>
+            <div class="ec-type et-data">Data</div>
+          </div>
+        </div>
+        <div class="ec-body">
+          <div class="ec-tag">Nielsen<span class="ec-tag-sep">//</span>First Party</div>
+          <div class="ec-title">Audience Growth Report — MLB TS Franchise 2024–2026</div>
+          <div class="ec-hover-meta">
+            <div class="ec-time">1 week ago · 18 slides</div>
+            <div class="ec-open">Open →</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="e-card">
+        <div class="ec-num">05</div>
+        <div class="ec-img">
+          <div class="ec-img-inner ratio-5-4">
+            <div class="ec-img-fill img-padres-gold"></div>
+            <div class="ec-type et-strategy">Strategy</div>
+          </div>
+        </div>
+        <div class="ec-body">
+          <div class="ec-tag">Strategy Deck<span class="ec-tag-sep">//</span>Research</div>
+          <div class="ec-title">Competitive Landscape: EA FC, NBA 2K, Sports Game Category</div>
+          <div class="ec-hover-meta">
+            <div class="ec-time">1 week ago · 44 slides</div>
+            <div class="ec-open">Open →</div>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /card-grid-2 -->
+
+    <!-- SECTION: LINKS & ARTICLES -->
+    <div class="section-label">
+      <div class="sl-text">Links &amp; Articles</div>
+      <div class="sl-count">8 items</div>
+    </div>
+
+    <div class="card-grid">
+
+      <div class="e-card">
+        <div class="ec-num">06</div>
+        <div class="ec-img">
+          <div class="ec-img-inner ratio-7-5">
+            <div class="ec-img-fill img-swing"></div>
+            <div class="ec-type et-link">Link</div>
+          </div>
+        </div>
+        <div class="ec-body">
+          <div class="ec-tag">ESPN<span class="ec-tag-sep">//</span>Feature</div>
+          <div class="ec-title">How MLB The Show Became Baseball's Most Powerful Brand Asset</div>
+          <div class="ec-hover-meta">
+            <div class="ec-time">4 days ago · 8 min</div>
+            <div class="ec-open">Open →</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="e-card">
+        <div class="ec-num">07</div>
+        <div class="ec-img">
+          <div class="ec-img-inner ratio-7-5">
+            <div class="ec-img-fill img-cover-box"></div>
+            <div class="ec-type et-link">Link</div>
+          </div>
+        </div>
+        <div class="ec-body">
+          <div class="ec-tag">IGN<span class="ec-tag-sep">//</span>Review</div>
+          <div class="ec-title">MLB The Show 26 Review — The Simulation That Plays Like a Sport</div>
+          <div class="ec-hover-meta">
+            <div class="ec-time">2 weeks ago · 6 min</div>
+            <div class="ec-open">Open →</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="e-card">
+        <div class="ec-num">08</div>
+        <div class="ec-img">
+          <div class="ec-img-inner ratio-7-5">
+            <div class="ec-img-fill img-sky-blue"></div>
+            <div class="ec-type et-link">Link</div>
+          </div>
+        </div>
+        <div class="ec-body">
+          <div class="ec-tag">The Ringer<span class="ec-tag-sep">//</span>Culture</div>
+          <div class="ec-title">Diamond Dynasty and the Fantasy Economy of Baseball Games</div>
+          <div class="ec-hover-meta">
+            <div class="ec-time">3 weeks ago · 10 min</div>
+            <div class="ec-open">Open →</div>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /card-grid -->
+
+  </div><!-- /editorial -->
+
+  <!-- ── RIGHT COLUMN: LATEST ── -->
+  <div class="latest-col">
+    <div class="latest-header">
+      <div class="latest-title">Latest</div>
+      <button class="latest-see-all">See all →</button>
+    </div>
+
+    <div class="feed-list">
+
+      <div class="feed-item">
+        <div class="feed-item-left">
+          <div class="feed-time">12m ago</div>
+          <div class="feed-headline">Strategy team flagged 2 new links from brand alignment call</div>
+        </div>
+        <div class="feed-thumb">
+          <div class="feed-thumb-inner img-sky-blue"></div>
+        </div>
+      </div>
+
+      <div class="feed-item">
+        <div class="feed-item-left">
+          <div class="feed-tag">Video</div>
+          <div class="feed-headline">Diamond Dynasty feature overview — TS27 preview reel</div>
+          <div class="feed-sub">2 hrs ago · YouTube · 4 min</div>
+        </div>
+        <div class="feed-thumb">
+          <div class="feed-thumb-inner img-night-game"></div>
+        </div>
+      </div>
+
+      <div class="feed-item">
+        <div class="feed-item-left">
+          <div class="feed-tag">Strategy</div>
+          <div class="feed-headline">Updated brief: audience KPIs revised for Q1</div>
+          <div class="feed-sub">3 hrs ago · Strategy deck · Slide 7 updated</div>
+        </div>
+      </div>
+
+      <div class="feed-item">
+        <div class="feed-item-left">
+          <div class="feed-tag">Data</div>
+          <div class="feed-headline">Social listening data — TS26 post-launch sentiment</div>
+          <div class="feed-sub">Yesterday · 12 slides</div>
+        </div>
+        <div class="feed-thumb">
+          <div class="feed-thumb-inner img-phillies"></div>
+        </div>
+      </div>
+
+      <div class="feed-item">
+        <div class="feed-item-left">
+          <div class="feed-tag">Link</div>
+          <div class="feed-headline">Polygon: The emotional case for co-op in sports games</div>
+          <div class="feed-sub">2 days ago · 7 min read</div>
+        </div>
+      </div>
+
+      <div class="feed-item">
+        <div class="feed-item-left">
+          <div class="feed-tag">Video</div>
+          <div class="feed-headline">TS26 launch trailer — breakdown by strategy team</div>
+          <div class="feed-sub">3 days ago · 8 min</div>
+        </div>
+        <div class="feed-thumb">
+          <div class="feed-thumb-inner img-swing"></div>
+        </div>
+      </div>
+
+      <div class="feed-item">
+        <div class="feed-item-left">
+          <div class="feed-tag">Link</div>
+          <div class="feed-headline">GQ: Aaron Judge and the new face of franchise marketing</div>
+          <div class="feed-sub">4 days ago · 5 min read</div>
+        </div>
+      </div>
+
+      <div class="feed-item">
+        <div class="feed-item-left">
+          <div class="feed-tag">Data</div>
+          <div class="feed-headline">Platform split report: PS5 vs. Xbox vs. mobile YoY</div>
+          <div class="feed-sub">5 days ago · 6 slides</div>
+        </div>
+      </div>
+
+    </div><!-- /feed-list -->
+
+    <!-- TABLE OF CONTENTS -->
+    <div class="toc-section">
+      <div class="toc-title">In This Brief</div>
+      <div class="toc-items">
+        <div class="toc-item">
+          <div class="toc-item-name">
+            <div class="toc-item-dot" style="background:var(--red);"></div>
+            Strategy
+          </div>
+          <div class="toc-item-count">4</div>
+        </div>
+        <div class="toc-item">
+          <div class="toc-item-name">
+            <div class="toc-item-dot" style="background:#2B7BCC;"></div>
+            Video
+          </div>
+          <div class="toc-item-count">6</div>
+        </div>
+        <div class="toc-item">
+          <div class="toc-item-name">
+            <div class="toc-item-dot" style="background:#22C55E;"></div>
+            Data
+          </div>
+          <div class="toc-item-count">5</div>
+        </div>
+        <div class="toc-item">
+          <div class="toc-item-name">
+            <div class="toc-item-dot" style="background:#F5C518;"></div>
+            Links
+          </div>
+          <div class="toc-item-count">8</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- COVERAGE -->
+    <div class="coverage-section">
+      <div class="cov-label">Brief Coverage</div>
+      <div class="cov-bar"><div class="cov-fill" style="width:87%"></div></div>
+      <div class="cov-meta">
+        <div>14 of 16 sources ingested</div>
+        <div class="cov-pct">87%</div>
+      </div>
+      <div class="cov-pending">
+        <div class="cov-warn"></div>
+        Social listening report — pending
+      </div>
+      <div class="cov-pending">
+        <div class="cov-warn"></div>
+        Media plan — pending
+      </div>
+    </div>
+
+  </div><!-- /latest-col -->
+</div><!-- /page-body -->
+
+<!-- ── FLOATING AGENT BUTTON ── -->
+<button class="float-btn" id="floatBtn" onclick="openDrawer()">💬</button>
+
+<!-- ── OVERLAY ── -->
+<div class="overlay" id="overlay" onclick="closeDrawer()"></div>
+
+<!-- ── AGENT DRAWER ── -->
+<div class="agent-drawer" id="agentDrawer">
+  <div class="drawer-header">
+    <div class="drawer-title">Ask the Brief</div>
+    <button class="drawer-close" onclick="closeDrawer()">✕</button>
+  </div>
+  <div class="drawer-tabs">
+    <button class="drawer-tab active" onclick="switchDrawerTab('chat',this)">Ask</button>
+    <button class="drawer-tab" onclick="switchDrawerTab('territory',this)">Validate Territory</button>
+  </div>
+
+  <!-- ASK TAB -->
+  <div id="dtab-chat" style="display:flex;flex-direction:column;flex:1;overflow:hidden;">
+    <div class="chat-body" id="chatBody">
+      <div class="chat-msgs" id="chatMsgs">
+
+        <div class="cmsg ag">
+          <div class="cmsg-av ag">TS</div>
+          <div class="cmsg-bubble">
+            Hey Evan — 14 docs, 6 videos, and 23 links are indexed for the TS27 brief. Ask me anything. I'll pull from existing sources before fetching new content.
+          </div>
+        </div>
+
+        <div class="cmsg user">
+          <div class="cmsg-av us">EB</div>
+          <div class="cmsg-bubble">What's the main creative tension in this brief?</div>
+        </div>
+
+        <div class="cmsg ag">
+          <div class="cmsg-av ag">TS</div>
+          <div class="cmsg-bubble">
+            <strong>Authenticity vs. fantasy.</strong> The brief anchors the platform in real players, real stakes, real baseball. But the game's most-used features — Diamond Dynasty, custom player creator — are entirely fantasy-driven. "Show Your Game" tries to bridge both, but doesn't fully resolve the tension. That gap is your creative opportunity.
+            <div class="ref-pill">
+              <div class="ref-arrow">↗</div>
+              <div class="ref-text">From <strong>TS27 Creative Brief, p.7</strong> + <strong>Audience Growth Report, slide 14</strong></div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="chips-row">
+      <button class="chip" onclick="sendSuggestion(this)">Summarize in 3 bullets</button>
+      <button class="chip" onclick="sendSuggestion(this)">What's missing from the brief?</button>
+      <button class="chip" onclick="sendSuggestion(this)">TS27 vs TS26</button>
+      <button class="chip" onclick="sendSuggestion(this)">Show all links</button>
+    </div>
+
+    <div class="chat-input-row">
+      <textarea class="chat-ta" id="chatInput" placeholder="Ask anything about the brief…" rows="1"
+        onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();sendChat();}"></textarea>
+      <button class="chat-send" onclick="sendChat()">↑</button>
+    </div>
+  </div>
+
+  <!-- TERRITORY TAB -->
+  <div id="dtab-territory" style="display:none;flex-direction:column;flex:1;overflow:hidden;">
+    <div class="territory-body">
+      <div class="t-section-title">Territory Validator</div>
+      <div class="t-section-sub">Describe a creative territory. Get back sentiment data, competitor overlap, and brief alignment — before you build.</div>
+
+      <div class="t-input-box">
+        <div class="t-input-lbl">Your Territory Idea</div>
+        <textarea class="t-ta" placeholder="e.g. 'The Show is where legends are made — lean into generational rivalries and legacy moments…'" rows="4"></textarea>
+      </div>
+      <button class="t-btn" onclick="validateTerritory(this)">→ Validate Territory</button>
+
+      <div>
+        <div class="v-card">
+          <div class="v-card-title"><div class="v-dot vd-grn"></div>Fan Sentiment — "Legacy / Generational"</div>
+          <div class="meter-row"><div class="meter-lbl">Sentiment</div><div class="meter-tr"><div class="meter-f mf-grn" style="width:82%"></div></div><div class="meter-val">82%</div></div>
+          <div class="meter-row"><div class="meter-lbl">Convo Volume</div><div class="meter-tr"><div class="meter-f mf-blk" style="width:67%"></div></div><div class="meter-val">67%</div></div>
+          <div class="meter-row"><div class="meter-lbl">Brief Alignment</div><div class="meter-tr"><div class="meter-f mf-grn" style="width:90%"></div></div><div class="meter-val">90%</div></div>
+          <div class="v-tags">
+            <span class="v-tag vt-pos">✓ Aligns with "Show Your Game"</span>
+            <span class="v-tag vt-pos">✓ High Reddit/Twitch volume</span>
+            <span class="v-tag vt-neg">⚠ NBA 2K overlap (71%)</span>
+          </div>
+        </div>
+
+        <div class="v-card">
+          <div class="v-card-title"><div class="v-dot vd-ylw"></div>Recommendation</div>
+          <div style="font-size:11px;color:var(--muted);line-height:1.6;">
+            Territory viable — anchor on <strong>baseball-specific generational memory</strong> (fathers &amp; sons, hometown heroes) to separate from competitor frames. That specific angle is underserved.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div><!-- /agent-drawer -->
+
+<script>
+  // ── DRAWER ──
+  function openDrawer(){
+    document.getElementById('agentDrawer').classList.add('open');
+    document.getElementById('overlay').classList.add('active');
+    document.getElementById('floatBtn').classList.add('open');
+  }
+  function closeDrawer(){
+    document.getElementById('agentDrawer').classList.remove('open');
+    document.getElementById('overlay').classList.remove('active');
+    document.getElementById('floatBtn').classList.remove('open');
+  }
+
+  // ── DRAWER TABS ──
+  function switchDrawerTab(tab, el){
+    document.getElementById('dtab-chat').style.display='none';
+    document.getElementById('dtab-territory').style.display='none';
+    document.getElementById('dtab-'+tab).style.display='flex';
+    document.querySelectorAll('.drawer-tab').forEach(t=>t.classList.remove('active'));
+    el.classList.add('active');
+  }
+
+  // ── CONTENT FILTERS ──
+  function filterContent(btn){
+    document.querySelectorAll('.cf-btn').forEach(b=>b.classList.remove('on'));
+    btn.classList.add('on');
+  }
+
+  // ── BRIEF TABS ──
+  document.querySelectorAll('.brief-tab').forEach(t=>{
+    t.addEventListener('click',function(){
+      document.querySelectorAll('.brief-tab').forEach(b=>b.classList.remove('active'));
+      this.classList.add('active');
+    });
+  });
+
+  // ── CHAT ──
+  function sendChat(){
+    const ta=document.getElementById('chatInput');
+    const txt=ta.value.trim();
+    if(!txt)return;
+    addMsg(txt,'user');
+    ta.value='';
+    setTimeout(()=>agentReply(txt),700);
+  }
+  function sendSuggestion(btn){
+    openDrawer();
+    addMsg(btn.textContent,'user');
+    setTimeout(()=>agentReply(btn.textContent),700);
+  }
+  function addMsg(text,role){
+    const msgs=document.getElementById('chatMsgs');
+    const initials=role==='user'?'EB':'TS';
+    msgs.insertAdjacentHTML('beforeend',`
+      <div class="cmsg ${role}">
+        <div class="cmsg-av ${role==='user'?'us':'ag'}">${initials}</div>
+        <div class="cmsg-bubble">${text}</div>
+      </div>`);
+    document.getElementById('chatBody').scrollTop=9999;
+  }
+  function agentReply(q){
+    const ql=q.toLowerCase();
+    let r='';
+    if(ql.includes('bullet')||ql.includes('summarize')){
+      r='1. <strong>Platform:</strong> "Show Your Game" — authenticity meets self-expression.<br/>2. <strong>Audience shift:</strong> New/casual player acquisition is KPI #1 this cycle.<br/>3. <strong>Tension:</strong> Real baseball vs. fantasy modes — the brief doesn\'t resolve this. That\'s the territory.';
+    } else if(ql.includes('missing')||ql.includes('gap')){
+      r='⚠ 3 gaps: (1) Social listening data — not yet received. (2) Media plan — TBD. (3) No mention of international growth in Latin America or Japan despite franchise momentum.<div class="ref-pill"><div class="ref-arrow">⚡</div><div class="ref-text">Cross-referenced 5 existing docs — no new fetch</div></div>';
+    } else if(ql.includes('vs')||ql.includes('different')){
+      r='<strong>TS27 vs TS26:</strong> TS26 led with simulation fidelity. TS27 leads with identity — your player, your team, your game. Fan-generated content is now a media strategy, not just a feature.<div class="ref-pill"><div class="ref-arrow">↗</div><div class="ref-text">From <strong>Brand Kickoff Presentation, 14:30</strong></div></div>';
+    } else if(ql.includes('link')){
+      r='23 links ingested. Sources: ESPN (4), YouTube (6), internal Drive (9), Notion (3), Slack drops (1). Switch to the Latest feed for a full timeline view.';
+    } else {
+      r='Scanning 14 docs for <strong>"'+q.substring(0,36)+(q.length>36?'…':'+')+'"</strong> — I\'ll check existing brief content before pulling anything new.<div class="ref-pill"><div class="ref-arrow">⚡</div><div class="ref-text">Searching indexed sources first</div></div>';
+    }
+    addMsg(r,'ag');
+  }
+
+  // ── TERRITORY ──
+  function validateTerritory(btn){
+    btn.textContent='⏳ Validating…';btn.disabled=true;
+    setTimeout(()=>{btn.textContent='✓ Results below';btn.style.background='#22C55E';},1400);
+  }
+</script>
+</body>
+</html>
